@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sydney Landscaping Pty Ltd – Transform Your Outdoor Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3a2a;
+    --green-mid: #2d5a3d;
+    --green-bright: #4a9463;
+    --green-light: #7bc47a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --charcoal: #1c1c1c;
+    --white: #ffffff;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26,58,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74,148,99,0.2);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--green-light); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 0.65rem 1.6rem;
+    border-radius: 2px;
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(74,148,99,0.15) 0%, transparent 70%),
+      repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(74,148,99,0.03) 60px, rgba(74,148,99,0.03) 61px);
+    pointer-events: none;
+  }
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--green-light);
+  }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.8; max-width: 440px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 1rem 2.2rem;
+    font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(245,240,232,0.25);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--green-light); color: var(--green-light); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(74,148,99,0.25);
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold-light);
+  }
+  .stat-label {
+    font-size: 0.78rem; color: rgba(245,240,232,0.55);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .hero-image {
+    position: relative; overflow: hidden;
+    animation: fadeIn 1.2s ease 0.2s both;
+  }
+  .hero-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.85) saturate(1.1);
+  }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--green-deep) 0%, transparent 30%),
+                linear-gradient(to top, rgba(26,58,42,0.6) 0%, transparent 50%);
+  }
+  .hero-review-float {
+    position: absolute; bottom: 2.5rem; right: 2rem;
+    background: rgba(26,58,42,0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(74,148,99,0.3);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    max-width: 260px;
+  }
+  .stars { color: #fbbf24; font-size: 0.9rem; letter-spacing: 2px; }
+  .review-text { font-size: 0.8rem; color: rgba(245,240,232,0.8); line-height: 1.5; margin-top: 0.5rem; }
+  .review-author { font-size: 0.75rem; color: var(--green-light); margin-top: 0.5rem; font-weight: 500; }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 7rem 0; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--green-light); }
+
+  /* ---- SERVICES ---- */
+  .services { background: var(--charcoal); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(74,148,99,0.15);
+    border: 1px solid rgba(74,148,99,0.15);
+  }
+  .service-card {
+    background: #1e1e1e;
+    padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: #252525; }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--green-bright);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 1.5rem;
+    color: var(--green-bright);
+  }
+  .service-icon svg { width: 48px; height: 48px; }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 0.8rem; color: var(--cream);
+  }
+  .service-card p {
+    font-size: 0.88rem; color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+  }
+  .service-num {
+    position: absolute; top: 2rem; right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(74,148,99,0.07);
+    line-height: 1;
+  }
+
+  /* ---- PROJECTS ---- */
+  .projects { background: var(--green-deep); }
+  .projects-header { margin-bottom: 3rem; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .project-card {
+    position: relative; overflow: hidden;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .project-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: brightness(0.8) saturate(1.1);
+    display: block;
+  }
+  .project-card:hover img { transform: scale(1.05); filter: brightness(0.7) saturate(1.2); }
+  .project-card:first-child { grid-row: 1 / 3; min-height: 520px; }
+  .project-card:not(:first-child) { min-height: 250px; }
+  .project-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(26,58,42,0.95) 0%, transparent 100%);
+    transform: translateY(10px); opacity: 0.85;
+    transition: all 0.3s;
+  }
+  .project-card:hover .project-info { transform: translateY(0); opacity: 1; }
+  .project-tag {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.4rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--cream);
+  }
+
+  /* ---- WHY US ---- */
+  .why { background: var(--charcoal); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .why-image {
+    position: relative;
+  }
+  .why-image img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    border-radius: 2px;
+    filter: brightness(0.9) saturate(1.1);
+  }
+  .why-badge-float {
+    position: absolute; top: -1.5rem; right: -2rem;
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 1.5rem 2rem;
+    border-radius: 2px;
+    text-align: center;
+  }
+  .why-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; line-height: 1;
+    display: block;
+  }
+  .why-badge-text { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .why-features { list-style: none; display: flex; flex-direction: column; gap: 1.8rem; }
+  .why-feature { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .why-feature-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(74,148,99,0.15);
+    border: 1px solid rgba(74,148,99,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green-light);
+    font-size: 1.2rem;
+  }
+  .why-feature h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.3rem;
+  }
+  .why-feature p { font-size: 0.85rem; color: rgba(245,240,232,0.55); line-height: 1.6; }
+
+  /* ---- REVIEWS ---- */
+  .reviews { background: var(--green-deep); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(74,148,99,0.2);
+    padding: 2.5rem;
+    border-radius: 2px;
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .review-card:hover {
+    border-color: rgba(74,148,99,0.5);
+    background: rgba(255,255,255,0.07);
+  }
+  .review-card .stars { font-size: 1rem; margin-bottom: 1.2rem; display: block; }
+  .review-card blockquote {
+    font-size: 0.88rem; color: rgba(245,240,232,0.75);
+    line-height: 1.75; font-style: italic;
+    margin-bottom: 1.5rem;
+    border: none; padding: 0;
+  }
+  .review-card cite {
+    font-size: 0.78rem; color: var(--green-light);
+    font-style: normal; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .review-quote-mark {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: rgba(74,148,99,0.15);
+    line-height: 1;
+  }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-deep) 100%);
+    padding: 7rem 0;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px
+    );
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+    position: relative; z-index: 1;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--gold-light); }
+  .cta-section p {
+    font-size: 1rem; color: rgba(245,240,232,0.7);
+    margin-bottom: 3rem; position: relative; z-index: 1;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; position: relative; z-index: 1; }
+  .btn-white {
+    background: var(--cream);
+    color: var(--green-deep);
+    padding: 1.1rem 2.5rem;
+    font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-white:hover { background: white; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .btn-outline-white {
+    border: 2px solid rgba(245,240,232,0.5);
+    color: var(--cream);
+    padding: 1.1rem 2.5rem;
+    font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: var(--cream); background: rgba(255,255,255,0.08); }
+
+  /* ---- CONTACT INFO ---- */
+  .contact-strip {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(74,148,99,0.2);
+    padding: 3rem 0;
+  }
+  .contact-items {
+    display: flex; justify-content: center; gap: 4rem; align-items: center;
+  }
+  .contact-item { display: flex; align-items: center; gap: 1rem; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(74,148,99,0.15);
+    border: 1px solid rgba(74,148,99,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--green-light);
+  }
+  .contact-label { font-size: 0.72rem; color: rgba(245,240,232,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-value { font-size: 0.95rem; color: var(--cream); font-weight: 500; }
+  .contact-value a { color: var(--gold-light); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #111;
+    padding: 3rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+  footer p { font-size: 0.8rem; color: rgba(245,240,232,0.35); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { height: 320px; }
+    .hero-content { padding: 4rem 2rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .project-card:first-child { grid-row: auto; }
+    .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .why-badge-float { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-items { flex-direction: column; gap: 2rem; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Sydney</span> Landscaping</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="tel:0290711111" class="nav-cta">Call Us Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Sydney's #1 Rated Landscaper</div>
+    <h1>We Build <em>Outdoor</em> Spaces You'll Love Forever</h1>
+    <p class="hero-sub">From lush lawns and retaining walls to custom fencing and full garden transformations — Sydney Landscaping Pty Ltd delivers exceptional results, every time.</p>
+    <div class="hero-actions">
+      <a href="tel:0290711111" class="btn-primary">Get a Free Quote</a>
+      <a href="#projects" class="btn-secondary">View Our Work →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">97</div>
+        <div class="stat-label">5-Star Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Complete</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Landscaping project" />
+    <div class="hero-image-overlay"></div>
+    <div class="hero-review-float">
+      <span class="stars">★★★★★</span>
+      <p class="review-text">"Tom and his crew truly go above and beyond. Results that exceeded every expectation."</p>
+      <p class="review-author">— Google Review, 1 month ago</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label reveal">What We Do</div>
+        <h2 class="section-title reveal reveal-delay-1">Complete Landscaping<br><em>Solutions</em> for Sydney Homes</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 40 C8 28 20 20 24 12 C28 20 40 28 40 40"/>
+            <line x1="12" y1="40" x2="36" y2="40"/>
+          </svg>
+        </div>
+        <h3>Lawn & Turf</h3>
+        <p>Artificial and natural turf installation, levelling, and lawn care. We create lush, low-maintenance green spaces that look amazing year-round.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="28" width="36" height="8" rx="1"/>
+            <rect x="10" y="20" width="28" height="8" rx="1"/>
+            <rect x="14" y="12" width="20" height="8" rx="1"/>
+          </svg>
+        </div>
+        <h3>Retaining Walls</h3>
+        <p>Structurally engineered concrete, timber, and sleeper retaining walls that are beautiful and built to last. Specialist in complex, sloped terrain.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="8" x2="8" y2="40"/>
+            <line x1="16" y1="8" x2="16" y2="40"/>
+            <line x1="8" y1="14" x2="16" y2="14"/>
+            <line x1="8" y1="24" x2="16" y2="24"/>
+            <line x1="8" y1="34" x2="16" y2="34"/>
+            <line x1="22" y1="12" x2="40" y2="12"/>
+            <line x1="22" y1="24" x2="40" y2="24"/>
+            <line x1="22" y1="36" x2="40" y2="36"/>
+          </svg>
+        </div>
+        <h3>Fencing</h3>
+        <p>Premium timber and aluminium fencing including Colorbond. Custom gates, front boundary fencing, and full privacy screens designed to impress.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="24" cy="20" r="8"/>
+            <path d="M24 28 L24 42"/>
+            <path d="M18 36 L30 36"/>
+          </svg>
+        </div>
+        <h3>Garden Design</h3>
+        <p>From concept to completion — planting, garden beds, irrigation systems, mulching, and full front and backyard makeovers tailored to your style.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="8" y="30" width="32" height="8"/>
+            <path d="M12 30 L12 22 L24 14 L36 22 L36 30"/>
+            <rect x="20" y="22" width="8" height="8"/>
+          </svg>
+        </div>
+        <h3>Outdoor Living</h3>
+        <p>Patios, pergolas, decking, and entertainment areas. We design and build functional outdoor spaces that extend your home and boost property value.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">06</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 40 C16 20 32 20 40 40"/>
+            <circle cx="24" cy="18" r="6"/>
+            <line x1="24" y1="12" x2="24" y2="6"/>
+            <line x1="18" y1="15" x2="12" y2="10"/>
+            <line x1="30" y1="15" x2="36" y2="10"/>
+          </svg>
+        </div>
+        <h3>Drainage & Irrigation</h3>
+        <p>Expert drainage solutions and automated irrigation systems to keep your garden healthy, dry underfoot, and thriving without the hassle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div class="section-label reveal">Our Work</div>
+      <h2 class="section-title reveal reveal-delay-1">Recent <em>Transformations</em><br>Across Sydney</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80" alt="Garden transformation" />
+        <div class="project-info">
+          <div class="project-tag">Full Garden Makeover</div>
+          <div class="project-title">Modern Backyard Oasis — Lane Cove</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=600&q=80" alt="Retaining wall" />
+        <div class="project-info">
+          <div class="project-tag">Retaining Wall</div>
+          <div class="project-title">Tiered Render Wall — Mosman</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600&q=80" alt="Lawn installation" />
+        <div class="project-info">
+          <div class="project-tag">Lawn & Fencing</div>
+          <div class="project-title">Aluminium Fence & Turf — Ryde</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-image reveal">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=700&q=80" alt="Team at work" />
+        <div class="why-badge-float">
+          <span class="why-badge-num">5.0</span>
+          <span class="why-badge-text">★★★★★ Google</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label reveal">Why Choose Us</div>
+        <h2 class="section-title reveal reveal-delay-1">The Sydney Landscaping<br><em>Difference</em></h2>
+        <p style="margin: 1.5rem 0 3rem; color: rgba(245,240,232,0.6); line-height: 1.8; font-size: 0.92rem;" class="reveal reveal-delay-2">
+          Led by Tom, our experienced team brings craftsmanship, honesty, and passion to every project — from small garden refreshes to complete property transformations.
+        </p>
+        <ul class="why-features">
+          <li class="why-feature reveal">
+            <div class="why-feature-icon">✓</div>
+            <div>
+              <h4>97 Five-Star Google Reviews</h4>
+              <p>Our reputation speaks for itself. Consistently rated 5.0 stars by real Sydney homeowners.</p>
+            </div>
+          </li>
+          <li class="why-feature reveal reveal-delay-1">
+            <div class="why-feature-icon">🏆</div>
+            <div>
+              <h4>Expert Team You Can Trust</h4>
+              <p>Tom and his crew — including Jose and Ash — are professional, punctual, and genuinely care about your outcome.</p>
+            </div>
+          </li>
+          <li class="why-feature reveal reveal-delay-2">
+            <div class="why-feature-icon">💬</div>
+            <div>
+              <h4>Clear Communication Always</h4>
+              <p>We keep you informed at every stage. No surprises, no hidden costs — just transparent, reliable service.</p>
+            </div>
+          </li>
+          <li class="why-feature reveal reveal-delay-3">
+            <div class="why-feature-icon">⚡</div>
+            <div>
+              <h4>Completed On Time, Every Time</h4>
+              <p>We respect your time. Projects are delivered efficiently without cutting corners on quality.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-label reveal">What Clients Say</div>
+    <h2 class="section-title reveal reveal-delay-1">Trusted by Hundreds of<br><em>Sydney Homeowners</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>Tom and his crew truly go above and beyond to get the job done right. Their professionalism, attention to detail, and willingness to help made the whole process smooth and stress-free. Results that exceeded expectations.</blockquote>
+        <cite>Google Review — 1 month ago</cite>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>Tom and his team (especially Jose & Ash) were fantastic throughout the entire process — from initial consultation to completion. They transformed our front and back yard into a beautiful space we now enjoy every day.</blockquote>
+        <cite>Google Review — 5 months ago</cite>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>Honest, high quality landscapers. They provided a fair price, made great suggestions to improve the finish, completed all work quickly, and all communications were professional and courteous. 5 stars from me.</blockquote>
+        <cite>Google Review — 9 months ago</cite>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>The outcome of their work is well above our expectations and was completed in a timely manner. Many thanks to his professional team — they are very easy to deal with and hard working. Well done!</blockquote>
+        <cite>Google Review — 1 year ago</cite>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>We can't thank Tom and his team enough. Tom was amazing with his recommendations. Jose did incredible work on a particularly big job. We absolutely love our front and backyard. Thank you again Tom!</blockquote>
+        <cite>Google Review — 5 months ago</cite>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-quote-mark">"</div>
+        <span class="stars">★★★★★</span>
+        <blockquote>Very cooperative, honest, professional and genuine. They are a great example of good trades people and we hold great respect for them. We have no hesitation in hiring Sydney Landscaping again for our next project.</blockquote>
+        <cite>Google Review — 2 years ago</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to <em>Transform</em> Your Outdoor Space?</h2>
+    <p>Get a free, no-obligation quote from Sydney's most trusted landscaping team.</p>
+    <div class="cta-actions">
+      <a href="tel:0290711111" class="btn-white">📞 Call (02) 9071 1111</a>
+      <a href="mailto:info@sydneylawnandlandscaping.com.au" class="btn-outline-white">Email Us Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="container">
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Unit 17/4 Chaplin Dr, Lane Cove NSW 2066</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:0290711111">(02) 9071 1111</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⭐</div>
+        <div>
+          <div class="contact-label">Google Rating</div>
+          <div class="contact-value">5.0 Stars · 97 Reviews</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-value">Mon–Fri 8am–5pm · Sat 8am–2pm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Sydney Landscaping Pty Ltd</div>
+  <p>© 2026 Sydney Landscaping Pty Ltd · Lane Cove, NSW · All rights reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.8rem 4rem';
+    } else {
+      nav.style.padding = '1.2rem 4rem';
+    }
+  });
+</script>
+</body>
+</html>
